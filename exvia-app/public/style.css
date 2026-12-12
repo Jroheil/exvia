@@ -457,6 +457,55 @@ body.bg-dark .blog-style-one .info h2 a:hover {
   background-color: var(--exvia-bg) !important;
 }
 
+/* Footer socials: colored brand icons like contact page */
+.footer-social ul.exvia-footer-socials,
+.footer-social .exvia-footer-socials {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.footer-social .exvia-footer-socials li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.footer-social .exvia-footer-socials a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.footer-social .exvia-footer-socials a:hover,
+.footer-social .exvia-footer-socials a:focus {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.footer-social .exvia-footer-socials .exvia-brand-icon {
+  width: 42px !important;
+  height: 42px !important;
+  display: block !important;
+}
+
+.footer-social .exvia-footer-socials a i {
+  display: none !important;
+}
+
 /* Contact page: EXVIA channel buttons (catalog style) */
 ul.contact-address .exvia-contact-socials,
 .exvia-contact-socials {
@@ -753,40 +802,6 @@ footer .f-item.about .logo {
   z-index: 1;
 }
 
-.home-promo-section__deco {
-  position: absolute;
-  z-index: 4;
-  pointer-events: none;
-  color: var(--exvia-soft);
-  filter: drop-shadow(0 8px 18px rgba(5, 22, 26, 0.35));
-  animation: exviaPromoFloat 5.5s ease-in-out infinite;
-}
-
-.home-promo-section__deco--orb {
-  top: 0;
-  inset-inline-end: 1.75rem;
-  margin-top: -1.15rem;
-  color: #7fd4d8;
-}
-
-.home-promo-section__deco--booth {
-  bottom: 0;
-  inset-inline-start: 46%;
-  margin-bottom: -0.85rem;
-  animation-delay: -2.4s;
-  color: #9ad7e0;
-}
-
-@keyframes exviaPromoFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
 .home-promo-carousel {
   position: relative;
   z-index: 1;
@@ -803,21 +818,21 @@ footer .f-item.about .logo {
 
 .home-promo-slide {
   position: relative;
-  min-height: 12rem;
-  padding: 1.25rem 3.4rem;
+  min-height: 14.5rem;
+  padding: 1.85rem 3.4rem;
   overflow: hidden;
 }
 
 .bg-grad-exvia {
   background:
-    radial-gradient(120% 140% at 12% 0%, rgba(185, 247, 244, 0.22) 0%, transparent 42%),
-    linear-gradient(115deg, #0c7075 0%, #0f969c 48%, #294d61 100%);
+    radial-gradient(120% 140% at 12% 0%, rgba(15, 150, 156, 0.12) 0%, transparent 48%),
+    linear-gradient(115deg, #041214 0%, #062428 42%, #0a3d42 100%);
 }
 
 .bg-grad-exvia--deep {
   background:
-    radial-gradient(120% 140% at 88% 10%, rgba(15, 150, 156, 0.35) 0%, transparent 45%),
-    linear-gradient(115deg, #072e33 0%, #0c7075 52%, #0f969c 100%);
+    radial-gradient(120% 140% at 88% 10%, rgba(12, 112, 117, 0.18) 0%, transparent 50%),
+    linear-gradient(115deg, #030d0f 0%, #05161a 45%, #083035 100%);
 }
 
 .home-promo-slide__glow {
@@ -849,14 +864,19 @@ footer .f-item.about .logo {
   display: flex;
   justify-content: center;
   align-items: center;
-  pointer-events: none;
+}
+
+.home-promo-slide__figure-link {
+  display: block;
+  width: 100%;
+  line-height: 0;
 }
 
 .home-promo-slide__figure img {
   display: block;
-  width: min(100%, 16.5rem);
-  height: 10rem;
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  max-width: 100%;
+  height: 11rem;
   object-fit: cover;
   object-position: center;
   border-radius: 0.85rem;
@@ -925,17 +945,6 @@ footer .f-item.about .logo {
   }
 }
 
-@media (max-width: 991px) {
-  .home-promo-slide__figure {
-    order: -1;
-  }
-
-  .home-promo-slide__figure img {
-    width: min(100%, 14rem);
-    height: 8.5rem;
-  }
-}
-
 .home-promo-carousel__btn {
   position: absolute;
   display: inline-flex;
@@ -988,17 +997,18 @@ footer .f-item.about .logo {
   }
 
   .home-promo-slide {
-    padding-inline: 2.75rem;
-    min-height: 11rem;
+    padding: 1.5rem 2.75rem;
+    min-height: 13rem;
   }
 
-  .home-promo-section__deco--orb {
-    inset-inline-end: 0.75rem;
-    transform: scale(0.85);
+  .home-promo-slide__figure {
+    order: -1;
   }
 
-  .home-promo-section__deco--booth {
-    display: none;
+  .home-promo-slide__figure img {
+    width: 100%;
+    max-width: 100%;
+    height: 9.5rem;
   }
 
   .home-promo-carousel__btn {
@@ -1016,12 +1026,6 @@ footer .f-item.about .logo {
 
   .home-promo-carousel__chevron {
     font-size: 0.85rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-promo-section__deco {
-    animation: none;
   }
 }
 
@@ -1073,6 +1077,44 @@ footer .f-item.about .logo {
 
 .exvia-tour-area.default-padding,
 .portfolio-style-one-area.default-padding,
+/* Contact form: dark inputs (not white) */
+.contact-form-style-one input,
+.contact-form-style-one textarea,
+.contact-form-style-one .form-control,
+.contact-area .contact-form input,
+.contact-area .contact-form textarea,
+.contact-area .form-control {
+  background: rgba(7, 46, 51, 0.72) !important;
+  background-color: rgba(7, 46, 51, 0.72) !important;
+  border: 1px solid rgba(109, 165, 192, 0.28) !important;
+  color: var(--exvia-txt) !important;
+  box-shadow: none !important;
+}
+
+.contact-form-style-one input::placeholder,
+.contact-form-style-one textarea::placeholder,
+.contact-form-style-one .form-control::placeholder,
+.contact-area .contact-form input::placeholder,
+.contact-area .contact-form textarea::placeholder,
+.contact-area .form-control::placeholder {
+  color: rgba(230, 242, 245, 0.45) !important;
+  opacity: 1;
+}
+
+.contact-form-style-one input:focus,
+.contact-form-style-one textarea:focus,
+.contact-form-style-one .form-control:focus,
+.contact-area .contact-form input:focus,
+.contact-area .contact-form textarea:focus,
+.contact-area .form-control:focus {
+  background: rgba(7, 46, 51, 0.92) !important;
+  background-color: rgba(7, 46, 51, 0.92) !important;
+  border-color: var(--exvia-acc) !important;
+  color: var(--exvia-txt) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(15, 150, 156, 0.22) !important;
+}
+
 .contact-area.default-padding,
 .about-area.default-padding,
 .services-style-one-area.default-padding,
@@ -1395,8 +1437,12 @@ body.exvia-tour-open {
 }
 
 /* Home featured projects carousel */
-.project-style-one-area {
-  background: var(--exvia-bg) !important;
+.project-style-one-area,
+.project-style-one-area.bg-gray,
+.bg-dark .project-style-one-area,
+.bg-dark .project-style-one-area.bg-gray {
+  background: transparent !important;
+  background-color: transparent !important;
   padding-top: 120px;
   padding-bottom: 120px;
   margin-bottom: 40px;

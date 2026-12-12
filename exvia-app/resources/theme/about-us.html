@@ -842,11 +842,11 @@
                 class="exvia-video-modal__video"
                 controls
                 playsinline
-                preload="metadata"
+                preload="none"
                 controlslist="nodownload"
                 poster="assets/img/banner/about-media.jpg"
+                data-src="assets/video/exvia-booth-experience.mp4"
               >
-                <source src="assets/video/exvia-booth-experience.mp4" type="video/mp4" />
                 مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
                 <a href="assets/video/exvia-booth-experience.mp4">دانلود ویدیو</a>
               </video>
@@ -886,9 +886,30 @@
         var bufferEl = document.getElementById("exviaVideoBuffer");
         if (!modalEl || !video) return;
 
+        var videoSrc = video.getAttribute("data-src") || "";
+        var loaded = false;
+
         var showBuffer = function (on) {
           if (!bufferEl) return;
           bufferEl.hidden = !on;
+        };
+
+        var ensureSource = function () {
+          if (!videoSrc || loaded) return;
+          video.preload = "auto";
+          video.src = videoSrc;
+          video.load();
+          loaded = true;
+        };
+
+        var unloadSource = function () {
+          try {
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
+            video.preload = "none";
+            loaded = false;
+          } catch (e) {}
         };
 
         ["waiting", "stalled", "loadstart"].forEach(function (evt) {
@@ -903,7 +924,8 @@
         });
 
         modalEl.addEventListener("show.bs.modal", function () {
-          video.preload = "auto";
+          showBuffer(true);
+          ensureSource();
         });
 
         modalEl.addEventListener("shown.bs.modal", function () {
@@ -918,11 +940,7 @@
         });
 
         modalEl.addEventListener("hidden.bs.modal", function () {
-          try {
-            video.pause();
-            video.currentTime = 0;
-            video.preload = "metadata";
-          } catch (e) {}
+          unloadSource();
           showBuffer(false);
         });
       })();

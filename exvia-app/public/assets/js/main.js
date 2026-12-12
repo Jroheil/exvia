@@ -388,9 +388,11 @@
 				
 				// Init
 				this.init = () => {
-					sections = document.querySelectorAll('section')
 					page = document.querySelector('.parallax-container')
 					main = document.querySelector('.parallax-items')
+					sections = main
+						? main.querySelectorAll('.parallax-item')
+						: document.querySelectorAll('.parallax-items .parallax-item')
 					win = {
 						w: window.innerWidth,
 						h: window.innerHeight

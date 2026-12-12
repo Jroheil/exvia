@@ -550,7 +550,7 @@ class PageController extends Controller
 
         $html = preg_replace(
             '#(href=["\'])style\.css(["\'])#',
-            '$1'.e($asset('style.css')).'?v=exvia-promo-fix$2',
+            '$1'.e($asset('style.css')).'?v=exvia-footer-icons$2',
             $html
         ) ?? $html;
 
@@ -562,14 +562,14 @@ class PageController extends Controller
         ) ?? $html;
 
         $html = preg_replace_callback(
-            '#\b(href|src|poster)=["\'](assets/[^"\']+)["\']#',
+            '#\b(href|src|poster|data-src)=["\'](assets/[^"\']+)["\']#',
             static function (array $m) use ($asset) {
                 $url = $asset($m[2]);
                 if (str_ends_with($m[2], 'exvia-mark.png') || str_ends_with($m[2], 'exvia-logo.png')) {
                     $url .= '?v=exvia-brand';
                 }
                 if (str_ends_with($m[2], 'main.js')) {
-                    $url .= '?v=exvia-carousel4';
+                    $url .= '?v=exvia-parallax-scope';
                 }
 
                 return $m[1].'="'.e($url).'"';
