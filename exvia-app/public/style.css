@@ -292,7 +292,7 @@ body.bg-dark .exvia-page-head__title {
 
 @media (max-width: 1180px) {
   .exvia-page-head {
-    padding-top: 5.15rem;
+    padding-top: 4.85rem;
     padding-bottom: 0.75rem;
   }
 }
@@ -300,8 +300,8 @@ body.bg-dark .exvia-page-head__title {
 @media (max-width: 900px) {
   .exvia-page-head {
     --exvia-ph-shell-w: min(100% - 1.25rem, 1300px);
-    padding-top: 3.35rem;
-    padding-bottom: 0.35rem;
+    padding-top: 2.55rem;
+    padding-bottom: 0.25rem;
   }
 
   .exvia-page-head__shell {
@@ -692,6 +692,42 @@ body.modal-open:has(#exviaVideoModal.show) {
   overflow: hidden !important;
 }
 
+/* Mobile video modal: video first, title under the player */
+@media (max-width: 767px) {
+  .exvia-video-modal .modal-dialog {
+    margin: 0.65rem auto;
+    display: flex;
+    align-items: center;
+    min-height: calc(100% - 1.3rem);
+  }
+
+  .exvia-video-modal__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exvia-video-modal__body {
+    order: 1;
+    padding: 0.75rem 0.75rem 0.35rem;
+  }
+
+  .exvia-video-modal__header {
+    order: 2;
+    padding: 0.45rem 0.85rem 0.85rem;
+  }
+
+  .exvia-video-modal__header .btn-close {
+    position: absolute;
+    top: 0.65rem;
+    inset-inline-end: 0.65rem;
+    z-index: 3;
+  }
+
+  .exvia-video-modal__content {
+    position: relative;
+  }
+}
+
 /* Home hero: text at bottom + soft black→transparent gradient */
 .accordion-portfolio-lists li::after,
 .accordion-portfolio-lists li:nth-child(2)::after,
@@ -902,34 +938,91 @@ footer .f-item.about .logo {
   header .navbar .attr-right {
     display: flex !important;
     align-items: center !important;
+    align-self: center !important;
     height: 56px;
     margin: 0 !important;
     float: none !important;
   }
 
-  header .navbar .attr-nav.flex ul {
+  header .navbar .attr-nav,
+  header .navbar .attr-nav.flex {
     display: flex !important;
     align-items: center !important;
     height: 56px;
     margin: 0 !important;
   }
 
-  header .navbar .attr-right .attr-nav li,
-  header .navbar .attr-nav > ul > li {
+  header .navbar .attr-nav.flex ul,
+  header .navbar .attr-right .attr-nav ul {
     display: flex !important;
     align-items: center !important;
-    height: 56px;
+    justify-content: center;
+    height: 56px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+  }
+
+  header .navbar .attr-right .attr-nav li,
+  header .navbar .attr-nav > ul > li,
+  header .navbar .attr-right .attr-nav li.side-menu {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center;
+    height: 56px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
   }
 
   header .navbar .attr-right .attr-nav li a,
   header .navbar .attr-nav > ul > li > a,
   header .navbar .attr-right .attr-nav li.side-menu a {
+    position: relative !important;
+    top: auto !important;
     padding: 0 !important;
     margin: 0 !important;
-    height: 56px;
+    width: 40px !important;
+    height: 40px !important;
     display: inline-flex !important;
     align-items: center !important;
-    justify-content: center;
+    justify-content: center !important;
+    line-height: 0 !important;
+  }
+
+  /* Center the 3 hamburger bars inside the 40px hit area */
+  header .navbar .attr-nav .side-menu span,
+  header .navbar .attr-nav .side-menu span.bar-1,
+  header .navbar .attr-nav .side-menu span.bar-2,
+  header .navbar .attr-nav .side-menu span.bar-3 {
+    left: 50% !important;
+    right: auto !important;
+    width: 22px !important;
+    margin: 0 !important;
+    transform: translateX(-50%);
+  }
+
+  header .navbar .attr-nav .side-menu span:nth-child(1),
+  header .navbar .attr-nav .side-menu span.bar-1 {
+    top: calc(50% - 7px) !important;
+  }
+
+  header .navbar .attr-nav .side-menu span:nth-child(2),
+  header .navbar .attr-nav .side-menu span.bar-2 {
+    top: 50% !important;
+    width: 28px !important;
+    transform: translate(-50%, -50%);
+  }
+
+  header .navbar .attr-nav .side-menu span:nth-child(3),
+  header .navbar .attr-nav .side-menu span.bar-3 {
+    top: calc(50% + 5px) !important;
+  }
+
+  header .navbar .attr-nav .side-menu a:hover span,
+  header .navbar .attr-nav .side-menu a:hover span:nth-child(2),
+  header .navbar .attr-nav .side-menu a:hover span:nth-child(3) {
+    width: 28px !important;
   }
 }
 

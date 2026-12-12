@@ -550,7 +550,7 @@ class PageController extends Controller
 
         $html = preg_replace(
             '#(href=["\'])style\.css(["\'])#',
-            '$1'.e($asset('style.css')).'?v=exvia-mobile-header-promo$2',
+            '$1'.e($asset('style.css')).'?v=exvia-burger-center$2',
             $html
         ) ?? $html;
 
