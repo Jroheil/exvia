@@ -300,13 +300,13 @@ body.bg-dark .exvia-page-head__title {
 @media (max-width: 900px) {
   .exvia-page-head {
     --exvia-ph-shell-w: min(100% - 1.25rem, 1300px);
-    padding-top: 2.55rem;
-    padding-bottom: 0.25rem;
+    padding-top: 1.15rem;
+    padding-bottom: 0.15rem;
   }
 
   .exvia-page-head__shell {
-    margin-block: 0.15rem 0.25rem;
-    padding: 0.65rem 1rem;
+    margin-block: 0 0.15rem;
+    padding: 0.45rem 0.9rem;
     overflow: auto hidden;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
