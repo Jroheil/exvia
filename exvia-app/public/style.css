@@ -119,8 +119,6 @@ body.bg-dark {
 .bg-white,
 .blog-area,
 .blog-area.full-blog,
-.portfolio-style-one-area,
-.portfolio-style-one-area.bg-gray,
 .project-style-one-area,
 .project-style-one-area.bg-gray,
 .pricing-style-one-area,
@@ -143,7 +141,7 @@ body.bg-dark {
   position: relative;
   isolation: isolate;
   margin: 0;
-  padding: 5rem 0 0.15rem;
+  padding: 5.75rem 0 1rem;
   background: transparent !important;
   color: var(--exvia-txt);
   direction: rtl;
@@ -156,7 +154,8 @@ body.bg-dark {
   display: block;
   width: var(--exvia-ph-shell-w);
   margin-inline: auto;
-  padding: 0.75rem 1.4rem;
+  margin-block: 0.35rem 0.55rem;
+  padding: 0.85rem 1.4rem;
   overflow: hidden;
   border-radius: 0.95rem;
   border: 0;
@@ -293,19 +292,21 @@ body.bg-dark .exvia-page-head__title {
 
 @media (max-width: 1180px) {
   .exvia-page-head {
-    padding-top: 4.4rem;
-    padding-bottom: 0.1rem;
+    padding-top: 5.15rem;
+    padding-bottom: 0.75rem;
   }
 }
 
 @media (max-width: 900px) {
   .exvia-page-head {
     --exvia-ph-shell-w: min(100% - 1.25rem, 1300px);
-    padding-top: 4.1rem;
-    padding-bottom: 0.05rem;
+    padding-top: 3.35rem;
+    padding-bottom: 0.35rem;
   }
 
   .exvia-page-head__shell {
+    margin-block: 0.15rem 0.25rem;
+    padding: 0.65rem 1rem;
     overflow: auto hidden;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
@@ -701,7 +702,8 @@ body.modal-open:has(#exviaVideoModal.show) {
   opacity: 0 !important;
 }
 
-.accordion-portfolio-lists li::before {
+.accordion-portfolio-lists li::before,
+.accordion-portfolio-lists li.out::before {
   content: "" !important;
   position: absolute !important;
   left: 0 !important;
@@ -720,6 +722,16 @@ body.modal-open:has(#exviaVideoModal.show) {
   ) !important;
   z-index: 1 !important;
   pointer-events: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+@media (max-width: 991px) {
+  .accordion-portfolio-lists li::before,
+  .accordion-portfolio-lists li.out::before {
+    height: 100% !important;
+  }
 }
 
 .accrdion-portfolio-area .accordion-overlay {
@@ -759,6 +771,59 @@ body.modal-open:has(#exviaVideoModal.show) {
 
 .accrdion-portfolio-area .accordion-overlay > a {
   display: none !important;
+}
+
+/* Hero accordion: mobile — full-width copy stacked under title */
+@media (max-width: 991px) {
+  .accordion-portfolio-lists li.out .accordion-overlay,
+  .accrdion-portfolio-area .accordion-overlay {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 22px 20px 24px !important;
+    text-align: start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-end !important;
+  }
+
+  .accrdion-portfolio-area .accordion-overlay span,
+  .accrdion-portfolio-area .out .accordion-overlay span {
+    align-self: flex-start !important;
+    transform: none !important;
+    margin-bottom: 10px !important;
+  }
+
+  .accrdion-portfolio-area .accordion-overlay h2,
+  .accrdion-portfolio-area .out .accordion-overlay h2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    font-size: clamp(20px, 5.6vw, 26px) !important;
+    line-height: 1.35 !important;
+    margin: 0 0 10px !important;
+    transform: none !important;
+  }
+
+  .accrdion-portfolio-area .accordion-overlay p,
+  .accrdion-portfolio-area .out .accordion-overlay p {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: normal !important;
+    line-height: 1.7 !important;
+    font-size: 14px !important;
+  }
+
+  .accordion-portfolio-lists li.out {
+    min-height: 320px;
+    padding: 28px 20px 24px !important;
+  }
 }
 
 /* Exvia logo (wide wordmark) */
@@ -1491,6 +1556,15 @@ body.exvia-tour-open {
   }
 }
 
+/* Project listing: no solid section background */
+.portfolio-style-one-area,
+.portfolio-style-one-area.bg-gray,
+.bg-dark .portfolio-style-one-area,
+.bg-dark .portfolio-style-one-area.bg-gray {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
 /* Project listing: equal 3-column grid */
 .portfolio-style-one-area .row {
   display: flex;
@@ -1621,54 +1695,125 @@ body.exvia-tour-open {
   line-height: 1.35 !important;
 }
 
+/* About page: smaller titles on mobile */
+@media (max-width: 991px) {
+  body.bg-dark .about-area h2.title,
+  body.bg-dark .choose-us-style-one-area h2.title,
+  body.bg-dark .testimonial-style-one-area h2.title,
+  body.bg-dark .clietns-area h2.title,
+  body.bg-dark .team-style-one-area h2.title,
+  .about-area h2.title,
+  .choose-us-style-one-area h2.title,
+  .testimonial-style-one-area h2.title,
+  .clietns-area h2.title,
+  .team-style-one-area h2.title,
+  .about-style-one .title,
+  .choose-us-style-one .title {
+    font-size: clamp(20px, 5.2vw, 24px) !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    margin-top: 0 !important;
+  }
+}
+
 footer {
   margin-top: 20px;
 }
 
 @media (max-width: 991px) {
   .accrdion-portfolio-area {
-    margin-bottom: 72px;
+    margin-bottom: 36px;
   }
 
   .about-style-two-area {
-    padding-top: 100px;
-    padding-bottom: 100px;
-    margin-top: 32px;
-    margin-bottom: 72px;
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+    margin-top: 12px;
+    margin-bottom: 36px;
   }
 
-  .project-style-one-area {
-    padding-top: 90px;
-    padding-bottom: 90px;
+  .exvia-tour-promo {
+    padding-block: 1rem 0.75rem !important;
+  }
+
+  .project-style-one-area,
+  .project-style-one-area.bg-gray,
+  .bg-dark .project-style-one-area {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+    margin-bottom: 16px;
+  }
+
+  .pricing-style-one-area,
+  .pricing-style-one-area.bg-gray,
+  .bg-dark .pricing-style-one-area {
+    padding-top: 24px !important;
+    padding-bottom: 48px !important;
   }
 
   .scroll-parallax-area {
-    padding-top: 60px;
-    padding-bottom: 60px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    margin-bottom: 12px;
+  }
+
+  .default-padding {
+    padding-top: 48px !important;
+    padding-bottom: 56px !important;
   }
 }
 
 @media (max-width: 767px) {
   .accrdion-portfolio-area {
-    margin-bottom: 56px;
+    margin-bottom: 24px;
   }
 
   .about-style-two-area {
-    padding-top: 80px;
-    padding-bottom: 80px;
-    margin-top: 24px;
-    margin-bottom: 56px;
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+    margin-top: 8px;
+    margin-bottom: 24px;
   }
 
-  .project-style-one-area {
-    padding-top: 70px;
-    padding-bottom: 70px;
-    margin-bottom: 24px;
+  .exvia-tour-promo {
+    padding-block: 0.75rem 0.5rem !important;
+  }
+
+  .project-style-one-area,
+  .project-style-one-area.bg-gray,
+  .bg-dark .project-style-one-area {
+    padding-top: 36px !important;
+    padding-bottom: 36px !important;
+    margin-bottom: 8px;
+  }
+
+  .pricing-style-one-area,
+  .pricing-style-one-area.bg-gray,
+  .bg-dark .pricing-style-one-area {
+    padding-top: 16px !important;
+    padding-bottom: 40px !important;
   }
 
   .scroll-parallax-area {
-    padding-top: 40px;
-    padding-bottom: 40px;
-    margin-bottom: 24px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 8px;
+  }
+
+  .default-padding {
+    padding-top: 36px !important;
+    padding-bottom: 44px !important;
+  }
+
+  .default-padding-top {
+    padding-top: 36px !important;
+  }
+
+  .default-padding-bottom {
+    padding-bottom: 44px !important;
+  }
+
+  footer {
+    margin-top: 8px;
   }
 }
