@@ -1941,9 +1941,11 @@ body.exvia-tour-open {
 
 .scroll-parallax-area .parralax-overlay p {
   text-transform: none !important;
+  text-align: justify !important;
+  text-justify: inter-word;
   font-size: clamp(0.95rem, 1.7vw, 1.15rem) !important;
-  line-height: 1.75 !important;
-  max-width: 34em;
+  line-height: 1.8 !important;
+  max-width: min(42em, 92%);
   white-space: normal !important;
   margin-top: 1.25rem !important;
   padding-top: 0.85rem !important;
