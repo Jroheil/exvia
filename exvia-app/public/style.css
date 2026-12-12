@@ -1100,6 +1100,20 @@ footer .f-item.about .logo {
   margin-inline: auto 0;
 }
 
+/* Choose-us: narrower image column on desktop */
+@media (min-width: 992px) {
+  .choose-us-style-one-area .choose-us-style-one-thumb {
+    max-width: 360px;
+    margin-inline: auto 0;
+  }
+
+  .choose-us-style-one-area .choose-us-style-one-thumb img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
 .about-area .about-style-one-thumb img {
   width: 100%;
   height: auto;
@@ -1140,8 +1154,6 @@ footer .f-item.about .logo {
   padding-bottom: 90px !important;
 }
 
-.exvia-tour-area.default-padding,
-.portfolio-style-one-area.default-padding,
 /* Contact form: dark inputs (not white) */
 .contact-form-style-one input,
 .contact-form-style-one textarea,
@@ -1214,8 +1226,12 @@ footer .f-item.about .logo {
 }
 
 /* Virtual tour page */
-.exvia-tour-area {
+.exvia-tour-area,
+.exvia-tour-area.default-padding,
+.bg-dark .exvia-tour-area,
+.bg-dark .exvia-tour-area.default-padding {
   background: transparent !important;
+  background-color: transparent !important;
 }
 
 .exvia-tour-area .title {
@@ -1748,6 +1764,54 @@ body.exvia-tour-open {
 
 footer {
   margin-top: 20px;
+}
+
+/* About fun-factor: 2x2 on mobile */
+@media (max-width: 767px) {
+  .fun-factor-circle-area {
+    padding-bottom: 36px !important;
+  }
+
+  .fun-fact-circle-lists {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 10px !important;
+    margin: 0 !important;
+    justify-items: center;
+    align-items: center;
+  }
+
+  .fun-fact-circle-lists .fun-fact {
+    width: min(42vw, 160px) !important;
+    height: min(42vw, 160px) !important;
+    margin: 0 !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    padding: 8px !important;
+  }
+
+  .fun-fact-circle-lists .fun-fact::after {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .fun-fact-circle-lists .fun-fact .counter {
+    font-size: clamp(1.35rem, 7vw, 1.85rem) !important;
+    line-height: 1 !important;
+  }
+
+  .fun-fact-circle-lists .fun-fact:last-child .counter .timer {
+    font-size: clamp(1.6rem, 8vw, 2.2rem) !important;
+  }
+
+  .fun-fact-circle-lists .fun-fact span.medium {
+    font-size: 0.78rem !important;
+    line-height: 1.35 !important;
+    display: block;
+    padding-inline: 4px;
+  }
 }
 
 @media (max-width: 991px) {
