@@ -801,7 +801,7 @@ body.modal-open:has(#exviaVideoModal.show) {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
-  background: rgba(0, 0, 0, 0.38) !important;
+  background: rgba(0, 0, 0, 0.22) !important;
   opacity: 1 !important;
   visibility: visible !important;
   z-index: 1 !important;
@@ -818,10 +818,8 @@ body.modal-open:has(#exviaVideoModal.show) {
   z-index: 3 !important;
   padding: 0.55rem 0.4rem !important;
   border-radius: 0.4rem;
-  background: rgba(0, 0, 0, 0.42) !important;
-  text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.65),
-    0 0 14px rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.28) !important;
+  text-shadow: none !important;
   color: #fff !important;
 }
 
