@@ -595,6 +595,60 @@ ul.contact-address .exvia-contact-link.is-empty,
   cursor: default !important;
 }
 
+/* Side drawer: contact channels only */
+.side .widget.exvia-side-contact {
+  margin-top: 0;
+}
+
+.side .widget.exvia-side-contact .title {
+  margin: 0 0 0.85rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: var(--exvia-txt) !important;
+}
+
+.side .widget .logo {
+  margin-bottom: 1.25rem !important;
+}
+
+.side .exvia-contact-socials {
+  margin-top: 0 !important;
+}
+
+.side .exvia-contact-link {
+  min-height: 52px !important;
+  padding: 8px 12px !important;
+}
+
+/* Wider side drawer for contact links */
+@media (max-width: 991px) {
+  header .navbar .side,
+  .navbar .side,
+  .side {
+    width: min(92vw, 420px) !important;
+    max-width: 92vw !important;
+    padding: 1.1rem 1.15rem 1.5rem !important;
+    left: calc(-1 * min(92vw, 420px) - 24px) !important;
+  }
+
+  header .navbar .side.on,
+  .navbar .side.on,
+  .side.on {
+    left: 0 !important;
+  }
+
+  .side .widget .logo::after {
+    right: -1.15rem !important;
+  }
+
+  .side .widget.exvia-side-contact,
+  .side .exvia-contact-socials,
+  .side .exvia-contact-link {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
 /* Exvia mark in preloader + favicon-ready sizing */
 .avrix-preloader .animation-preloader::after,
 .bg-dark .avrix-preloader .animation-preloader::after {
